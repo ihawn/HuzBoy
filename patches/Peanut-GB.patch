@@ -1,0 +1,13 @@
+diff --git a/examples/sdl2/minigb_apu/minigb_apu.c b/examples/sdl2/minigb_apu/minigb_apu.c
+index a9671e1..8ca27f8 100644
+--- a/examples/sdl2/minigb_apu/minigb_apu.c
++++ b/examples/sdl2/minigb_apu/minigb_apu.c
+@@ -277,7 +277,7 @@ static void update_noise(struct minigb_apu_ctx *ctx, audio_sample_t *samples)
+ 
+ 		sample += c->val;
+ 		sample *= c->volume;
+-		sample /= 4;
++		sample /= 16;   /* HuzBoy: noise (snare/hi-hat) at 1/4 level for the piezo */
+ 
+ 		samples[i + 0] += sample * c->on_left * ctx->vol_l;
+ 		samples[i + 1] += sample * c->on_right * ctx->vol_r;

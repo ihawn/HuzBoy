@@ -1,0 +1,20 @@
+deps/pokemini/freebios/freebios.c deps/pokemini/source/CommandLine.c
+deps/pokemini/source/Hardware.c
+deps/pokemini/source/Joystick.c
+deps/pokemini/source/MinxAudio.c
+deps/pokemini/source/MinxColorPRC.c
+deps/pokemini/source/MinxCPU_CE.c
+deps/pokemini/source/MinxCPU_CF.c
+deps/pokemini/source/MinxCPU_SP.c
+deps/pokemini/source/MinxCPU_XX.c
+deps/pokemini/source/MinxCPU.c
+deps/pokemini/source/MinxIO.c
+deps/pokemini/source/MinxIRQ.c
+deps/pokemini/source/MinxLCD.c
+deps/pokemini/source/MinxPRC.c
+deps/pokemini/source/MinxTimers.c
+deps/pokemini/source/Multicart.c
+deps/pokemini/source/PMCommon.c
+deps/pokemini/source/PokeMini.c
+deps/pokemini/source/Video_x1.c
+deps/pokemini/source/Video.c deps/pokemini/resource/PokeMini_ColorPal.c deps/pokemini/libretro/libretro-common/compat/compat_posix_string.c deps/pokemini/libretro/libretro-common/compat/compat_strl.c deps/pokemini/libretro/libretro-common/compat/fopen_utf8.c deps/pokemini/libretro/libretro-common/encodings/encoding_utf.c deps/pokemini/libretro/libretro-common/file/file_path.c deps/pokemini/libretro/libretro-common/file/file_path_io.c deps/pokemini/libretro/libretro-common/streams/file_stream.c deps/pokemini/libretro/libretro-common/streams/file_stream_transforms.c deps/pokemini/libretro/libretro-common/streams/memory_stream.c deps/pokemini/libretro/libretro-common/string/stdstring.c deps/pokemini/libretro/libretro-common/time/rtime.c deps/pokemini/libretro/libretro-common/vfs/vfs_implementation.c deps/pokemini/libretro/libretro-common/compat/compat_strcasestr.c

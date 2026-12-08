@@ -1,0 +1,48 @@
+diff -ru a/infones/InfoNES.cpp b/infones/InfoNES.cpp
+--- a/infones/InfoNES.cpp	2026-12-08 00:41:18.309638591 +0000
++++ b/infones/InfoNES.cpp	2026-12-08 00:41:18.311638563 +0000
+@@ -605,6 +605,7 @@
+ /*              InfoNES_Cycle() : The loop of emulation              */
+ /*                                                                   */
+ /*===================================================================*/
++int InfoNES_FrameDone; // PicoBoy
+ void __not_in_flash_func(InfoNES_Cycle)()
+ {
+   /*
+@@ -666,6 +667,13 @@
+     if (InfoNES_HSync() == -1)
+       return; // To the menu screen
+ 
++    // PicoBoy: return to the caller after each displayed frame (set by InfoNES_LoadFrame)
++    if (InfoNES_FrameDone)
++    {
++      InfoNES_FrameDone = 0;
++      return;
++    }
++
+     // HSYNC Wait
+     InfoNES_Wait();
+   }
+diff -ru a/infones/InfoNES_pAPU.cpp b/infones/InfoNES_pAPU.cpp
+--- a/infones/InfoNES_pAPU.cpp	2026-12-08 00:41:18.317638479 +0000
++++ b/infones/InfoNES_pAPU.cpp	2026-12-08 00:41:18.318638465 +0000
+@@ -129,6 +129,7 @@
+     {0xa2567000, 0xa2567000, 0xa2567000, 45963, 164, 11025, 664935},
+     {0x512b3800, 0x512b3800, 0x512b3800, 91926, 82, 22050, 1329870},
+     {0x289d9c00, 0x289d9c00, 0x289d9c00, 184402, 41, 44100, 2659741},
++    {0x4aa19b00, 0x4aa19b00, 0x4aa19b00, 100055, 75, 24000, 4887273}, // PicoBoy: 24 kHz, exactly 400 samples per 60 Hz frame
+ };
+ 
+ // 44100/60/262*65536 = 183850.99236641222
+diff -ru a/infones/InfoNES_pAPU.h b/infones/InfoNES_pAPU.h
+--- a/infones/InfoNES_pAPU.h	2026-12-08 00:41:18.322638410 +0000
++++ b/infones/InfoNES_pAPU.h	2026-12-08 00:41:18.323638395 +0000
+@@ -168,7 +168,7 @@
+ /* these values subject to change without notice.                    */
+ /*-------------------------------------------------------------------*/
+ extern int ApuQuality;
+-#define pAPU_QUALITY 3
++#define pAPU_QUALITY 4 // PicoBoy: 24 kHz entry
+ 
+ /*-------------------------------------------------------------------*/
+ /*  Rectangle Wave #1 resources                                      */

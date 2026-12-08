@@ -1,0 +1,22 @@
+# build output and downloaded deps (build.sh fetches deps and applies patches/)
+build/
+out/
+deps/
+**/build*/
+src/bench_rom.h
+# games, BIOS and saves are never committed
+roms*/
+bios-pm/
+homebrew-pm-dl/
+*.gb
+*.gbc
+*.nes
+*.min
+*.zip
+*.sav
+*.bin
+*.uf2
+*.elf
+# old OLED-era snapshot
+backup-oled/
+tools/pmhost/pm_host

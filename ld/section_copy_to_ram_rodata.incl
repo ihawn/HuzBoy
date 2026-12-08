@@ -1,0 +1,11 @@
+/* PicoBoy override of the SDK's section_copy_to_ram_rodata.incl: the PokeMini core's code and
+   constants run in place from flash (XIP) instead of being copied to SRAM, which keeps the
+   firmware's RAM image within the RP2350's 520 KB. */
+SECTIONS
+{
+    .rodata : {
+        *(SORT_BY_ALIGNMENT(SORT_BY_NAME(.flashdata*)))
+        *libpokemini_core.a:*(.text* .rodata*)
+        . = ALIGN(4);
+    } > TEXT_STORE
+}
